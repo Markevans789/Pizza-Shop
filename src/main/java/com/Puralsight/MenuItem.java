@@ -9,6 +9,9 @@ public class MenuItem {
         this.price = price;
     }
 
+    public MenuItem(String name) {
+    }
+
     public String getName() {
         return name;
     }
@@ -16,4 +19,6 @@ public class MenuItem {
     public double getPrice() {
         return price;
     }
+    
+
 }
