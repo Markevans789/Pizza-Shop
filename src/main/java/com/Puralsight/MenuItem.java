@@ -9,7 +9,7 @@ public class MenuItem {
         this.price = price;
     }
 
-    public MenuItem(String name) {
+    public MenuItem() {
     }
 
     public String getName() {

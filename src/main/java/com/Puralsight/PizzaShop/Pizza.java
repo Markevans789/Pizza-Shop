@@ -19,8 +19,7 @@ public class Pizza extends MenuItem {
         this.size = size;
     }
 
-    public Pizza() {
-    }
+    public Pizza() {}
 
     public void displayPizza() {
         System.out.println("Pizza: " + getName());
