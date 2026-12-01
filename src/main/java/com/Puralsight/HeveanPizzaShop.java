@@ -29,8 +29,32 @@ public class HeveanPizzaShop {
         
         switch (choice) {
             case 1:
-                item = new Pizza();
+                String size = "";
+                item = new Pizza(size);
                 System.out.println("You selected Pizza.");
+
+                ((Pizza) item).displayPizza();
+                System.out.println("Choose a size:");
+                System.out.println("1. Small");
+                System.out.println("2. Medium");
+                System.out.println("3. Large");
+
+                int sizeChoice = scanner.nextInt ();
+                size = "";
+
+                switch (sizeChoice) {
+                    case 1:
+                        size = "Small";
+                        break;
+                    case 2:
+                        size = "Medium";
+                        break;
+                    case 3:
+                        size = "Large";
+                        break;
+                    default:
+                        size = "Medium";
+                }
                 break;
             case 2:
                 item = new Drink();
