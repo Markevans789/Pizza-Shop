@@ -2,7 +2,7 @@ package com.Puralsight.PizzaShop;
 
 import java.util.Scanner;
 
-public class RegularTopping extends Pizza {
+public class RegularTopping extends Toppings {
     private String toppings;
     private String topping;
 

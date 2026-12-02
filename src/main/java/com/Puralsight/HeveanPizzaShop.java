@@ -67,6 +67,12 @@ public class HeveanPizzaShop {
                 meatPizza.chooseMeat();
 
                 meatPizza.displayOrder();
+
+                RegularTopping toppingPizza = new RegularTopping(size);
+
+                toppingPizza.chooseTopping();
+
+                toppingPizza.displayOrder();
                 break;
             case 2:
                 item = new Drink();
