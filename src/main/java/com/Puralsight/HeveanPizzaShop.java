@@ -1,9 +1,6 @@
 package com.Puralsight;
 
-import com.Puralsight.PizzaShop.Cheese;
-import com.Puralsight.PizzaShop.Drink;
-import com.Puralsight.PizzaShop.GarlicKnots;
-import com.Puralsight.PizzaShop.Pizza;
+import com.Puralsight.PizzaShop.*;
 import com.Puralsight.MenuItem;
 
 import java.util.Scanner;
@@ -64,6 +61,12 @@ public class HeveanPizzaShop {
 
                 cheesePizza.chooseCheese();
                 cheesePizza.displayOrder();
+
+                Meat meatPizza = new Meat(size);
+
+                meatPizza.chooseMeat();
+
+                meatPizza.displayOrder();
                 break;
             case 2:
                 item = new Drink();
