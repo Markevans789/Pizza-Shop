@@ -73,6 +73,12 @@ public class HeveanPizzaShop {
                 toppingPizza.chooseTopping();
 
                 toppingPizza.displayOrder();
+
+                Sauce saucePizza = new Sauce(size);
+
+                saucePizza.chooseSauce();
+
+                System.out.println("Selected Sauce: "+ saucePizza.getSauceType());
                 break;
             case 2:
                 item = new Drink();
