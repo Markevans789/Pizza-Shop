@@ -5,4 +5,7 @@ public class Toppings extends Pizza{
     public Toppings(String size) {
         super(size);
     }
+
+    public Toppings() {
+    }
 }
