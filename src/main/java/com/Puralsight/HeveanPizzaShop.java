@@ -29,86 +29,95 @@ public class HeveanPizzaShop {
 
         System.out.println("Please pick One, Two, or Three Thank you");
 
-        int choice = scanner.nextInt();
-        
-        MenuItem item = null;
-        
-        switch (choice) {
-            case 1:
-                String size = "";
-                item = new Pizza(size);
-                System.out.println("You selected Pizza.");
+        System.out.println("===== YOUR ORDER =====");
 
-                ((Pizza) item).displayPizza();
-                System.out.println("Choose a size:");
-                System.out.println("1. Small");
-                System.out.println("2. Medium");
-                System.out.println("3. Large");
+        for (OrderItem item : orders) {
+            item.finalize();
+            System.out.println("----------------");
 
-                System.out.println("Pizza Size: " + size);
+            int choice = scanner.nextInt();
 
-                int sizeChoice = scanner.nextInt ();
-                size = "";
+            MenuItem item = null;
 
-                switch (sizeChoice) {
-                    case 1:
-                        size = "Small";
-                        break;
-                    case 2:
-                        size = "Medium";
-                        break;
-                    case 3:
-                        size = "Large";
-                        break;
-                    default:
-                        size = "Medium";
-                }
-                Cheese cheesePizza = null;
+            switch (choice) {
+                case 1:
+                    String size = "";
+                    item = new Pizza(size);
+                    System.out.println("You selected Pizza.");
 
-                cheesePizza = new Cheese(size);
+                    ((Pizza) item).displayPizza();
+                    System.out.println("Choose a size:");
+                    System.out.println("1. Small");
+                    System.out.println("2. Medium");
+                    System.out.println("3. Large");
 
-                cheesePizza.chooseCheese();
-                cheesePizza.displayOrder();
+                    System.out.println("Pizza Size: " + size);
 
-                Meat meatPizza = new Meat(size);
+                    int sizeChoice = scanner.nextInt();
+                    size = "";
 
-                meatPizza.chooseMeat();
+                    switch (sizeChoice) {
+                        case 1:
+                            size = "Small";
+                            break;
+                        case 2:
+                            size = "Medium";
+                            break;
+                        case 3:
+                            size = "Large";
+                            break;
+                        default:
+                            size = "Medium";
+                    }
+                    Cheese cheesePizza = null;
 
-                meatPizza.displayOrder();
+                    cheesePizza = new Cheese(size);
 
-                RegularTopping toppingPizza = new RegularTopping(size);
+                    cheesePizza.chooseCheese();
+                    cheesePizza.displayOrder();
 
-                toppingPizza.chooseTopping();
+                    Meat meatPizza = new Meat(size);
 
-                toppingPizza.displayOrder();
+                    meatPizza.chooseMeat();
 
-                Sauce saucePizza = new Sauce(size);
+                    meatPizza.displayOrder();
 
-                saucePizza.chooseSauce();
+                    RegularTopping toppingPizza = new RegularTopping(size);
 
-                System.out.println("Selected Sauce: "+ saucePizza.getSauceType());
-                break;
-            case 2:
-                item = new Drink();
-                System.out.println("You selected Drink");
-            break;
-            case 3:
-                item = new GarlicKnots();
-                System.out.println("You selected Garlic Knots.");
-            break;
-            case 4:
-                System.out.println("No thank you");
-                        break;
-            default: System.out.println("Invalid choice. Please select 1, 2, or 3.");
+                    toppingPizza.chooseTopping();
+
+                    toppingPizza.displayOrder();
+
+                    Sauce saucePizza = new Sauce(size);
+
+                    saucePizza.chooseSauce();
+
+                    System.out.println("Selected Sauce: " + saucePizza.getSauceType());
+                    break;
+                case 2:
+                    item = new Drink();
+                    System.out.println("You selected Drink");
+                    break;
+                case 3:
+                    item = new GarlicKnots();
+                    System.out.println("You selected Garlic Knots.");
+                    break;
+                case 4:
+                    System.out.println("No thank you");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please select 1, 2, or 3.");
+            }
+            if (item != null) {
+                System.out.println("You selected "
+                        + item.getName()
+                        + " for $"
+                        + item.getPrice());
+            }
+
+            scanner.close();
+
         }
-        if (item != null) {System.out.println("You selected "
-                + item.getName()
-                + " for $"
-                + item.getPrice());
-        }
-
-        scanner.close();
 
     }
-
 }
