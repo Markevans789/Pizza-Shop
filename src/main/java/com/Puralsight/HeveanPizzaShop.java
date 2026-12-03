@@ -1,12 +1,13 @@
 package com.Puralsight;
 
 import com.Puralsight.PizzaShop.*;
+
 import com.Puralsight.MenuItem;
 
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class HeveanPizzaShop {
-    private static Cheese CheesePizza;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -18,6 +19,8 @@ public class HeveanPizzaShop {
         System.out.println(" Drink $5.99");
 
         System.out.println(" Garlic Knots $9.99");
+
+        System.out.println(" No thank you");
 
         System.out.print("Welcome to Heavenly pizza what would like today good sir or ma'am :)");
 
@@ -38,6 +41,8 @@ public class HeveanPizzaShop {
                 System.out.println("1. Small");
                 System.out.println("2. Medium");
                 System.out.println("3. Large");
+
+                System.out.println("Pizza Size: " + size);
 
                 int sizeChoice = scanner.nextInt ();
                 size = "";
@@ -88,7 +93,9 @@ public class HeveanPizzaShop {
                 item = new GarlicKnots();
                 System.out.println("You selected Garlic Knots.");
             break;
-
+            case 4:
+                System.out.println("No thank you");
+                        break;
             default: System.out.println("Invalid choice. Please select 1, 2, or 3.");
         }
         if (item != null) {System.out.println("You selected "
@@ -98,8 +105,7 @@ public class HeveanPizzaShop {
         }
 
         scanner.close();
-        
-        System.out.println("You selected" + " for $" + item.getPrice());
+
     }
 
 }
