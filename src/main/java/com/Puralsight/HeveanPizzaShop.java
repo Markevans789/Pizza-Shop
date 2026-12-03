@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class HeveanPizzaShop {
 
-    public static <OrderItem> void main(String[] args) {
+    public static <OrderItem extends MenuItem> void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         ArrayList<OrderItem> orders = new ArrayList<>();
@@ -25,15 +25,9 @@ public class HeveanPizzaShop {
 
         System.out.println(" No thank you");
 
-        System.out.print("Welcome to Heavenly pizza what would like today good sir or ma'am :)");
+        System.out.print("Welcome to Heavenly pizza what would like today? ");
 
         System.out.println("Please pick One, Two, or Three Thank you");
-
-        System.out.println("===== YOUR ORDER =====");
-
-        for (OrderItem item : orders) {
-            item.finalize();
-            System.out.println("----------------");
 
             int choice = scanner.nextInt();
 
@@ -115,9 +109,22 @@ public class HeveanPizzaShop {
                         + item.getPrice());
             }
 
-            scanner.close();
+        System.out.println("\n===== YOUR ORDER =====");
+
+        if (orders.isEmpty()) {
+            System.out.println("No items ordered.");
+        } else {
+            for (MenuItem order : orders) {
+                System.out.println(
+                        order.getName() +
+                                " - $" +
+                                order.getPrice()
+                );
+            }
+        }
+
+        scanner.close();
 
         }
 
     }
-}
