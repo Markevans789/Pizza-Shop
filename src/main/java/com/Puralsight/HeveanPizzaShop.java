@@ -9,7 +9,6 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 public class HeveanPizzaShop {
-
     public static <OrderItem extends MenuItem> void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -98,21 +97,16 @@ public class HeveanPizzaShop {
                     break;
                 case 4:
                     System.out.println("No thank you");
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please select 1, 2, or 3.");
-            }
-            if (item != null) {
-                System.out.println("You selected "
-                        + item.getName()
-                        + " for $"
-                        + item.getPrice());
-            }
+                    Cheese order = null;
+                    order.displayOrder();
+                    choice = 0;
 
+                    break;
+            }
         System.out.println("\n===== YOUR ORDER =====");
 
         if (orders.isEmpty()) {
-            System.out.println("No items ordered.");
+            System.out.println("");
         } else {
             for (MenuItem order : orders) {
                 System.out.println(
