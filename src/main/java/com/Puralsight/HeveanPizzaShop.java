@@ -10,8 +10,10 @@ import java.util.ArrayList;
 
 public class HeveanPizzaShop {
 
-    public static void main(String[] args) {
+    public static <OrderItem> void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        ArrayList<OrderItem> orders = new ArrayList<>();
 
         System.out.println(" Heavenly chains Pizza ");
 
