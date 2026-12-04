@@ -121,4 +121,6 @@ public class HeveanPizzaShop {
 
         }
 
+    OrderItems order = new OrderItems();
+
     }
