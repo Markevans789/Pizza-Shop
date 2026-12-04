@@ -1,126 +1,127 @@
 package com.Puralsight;
 
 import com.Puralsight.PizzaShop.*;
-
-import com.Puralsight.MenuItem;
-
-import java.sql.SQLOutput;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class HeveanPizzaShop {
-    public static <OrderItem extends MenuItem> void main(String[] args) {
+
+    public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
+        ArrayList<MenuItem> orders = new ArrayList<>();
 
-        ArrayList<OrderItem> orders = new ArrayList<>();
+        System.out.println("=================================");
+        System.out.println("     Heavenly Chains Pizza");
+        System.out.println("=================================");
+        System.out.println("1. Pizza - $20.99");
+        System.out.println("2. Drink - $5.99");
+        System.out.println("3. Garlic Knots - $9.99");
+        System.out.println("4. Finish Order");
+        System.out.print("Enter your choice: ");
 
-        System.out.println(" Heavenly chains Pizza ");
+        int choice = scanner.nextInt();
 
-        System.out.println(" Pizza  $20.99");
+        MenuItem item = null;
 
-        System.out.println(" Drink $5.99");
+        switch (choice) {
 
-        System.out.println(" Garlic Knots $9.99");
+            case 1:
 
-        System.out.println(" No thank you");
+                System.out.println("\nChoose Pizza Size:");
+                System.out.println("1. Small");
+                System.out.println("2. Medium");
+                System.out.println("3. Large");
 
-        System.out.print("Welcome to Heavenly pizza what would like today? ");
+                int sizeChoice = scanner.nextInt();
+                String size;
 
-        System.out.println("Please pick One, Two, or Three Thank you");
+                switch (sizeChoice) {
+                    case 1:
+                        size = "Small";
+                        break;
+                    case 2:
+                        size = "Medium";
+                        break;
+                    case 3:
+                        size = "Large";
+                        break;
+                    default:
+                        size = "Medium";
+                }
 
-            int choice = scanner.nextInt();
+                Pizza pizza = new Pizza(size);
+                pizza.displayPizza();
+                orders.add(pizza);
 
-            MenuItem item = null;
+                Cheese cheesePizza = new Cheese(size);
+                cheesePizza.chooseCheese();
+                cheesePizza.displayOrder();
 
-            switch (choice) {
-                case 1:
-                    String size = "";
-                    item = new Pizza(size);
-                    System.out.println("You selected Pizza.");
+                Meat meatPizza = new Meat(size);
+                meatPizza.chooseMeat();
+                meatPizza.displayOrder();
 
-                    ((Pizza) item).displayPizza();
-                    System.out.println("Choose a size:");
-                    System.out.println("1. Small");
-                    System.out.println("2. Medium");
-                    System.out.println("3. Large");
+                RegularTopping toppingPizza = new RegularTopping(size);
+                toppingPizza.chooseTopping();
+                toppingPizza.displayOrder();
 
-                    System.out.println("Pizza Size: " + size);
+                Sauce saucePizza = new Sauce(size);
+                saucePizza.chooseSauce();
 
-                    int sizeChoice = scanner.nextInt();
-                    size = "";
+                System.out.println("Selected Sauce: " +
+                        saucePizza.getSauceType());
 
-                    switch (sizeChoice) {
-                        case 1:
-                            size = "Small";
-                            break;
-                        case 2:
-                            size = "Medium";
-                            break;
-                        case 3:
-                            size = "Large";
-                            break;
-                        default:
-                            size = "Medium";
-                    }
-                    Cheese cheesePizza = null;
+                break;
 
-                    cheesePizza = new Cheese(size);
+            case 2:
 
-                    cheesePizza.chooseCheese();
-                    cheesePizza.displayOrder();
+                item = new Drink();
+                orders.add(item);
 
-                    Meat meatPizza = new Meat(size);
+                System.out.println("You selected Drink.");
+                break;
 
-                    meatPizza.chooseMeat();
+            case 3:
 
-                    meatPizza.displayOrder();
+                item = new GarlicKnots();
+                orders.add(item);
 
-                    RegularTopping toppingPizza = new RegularTopping(size);
+                System.out.println("You selected Garlic Knots.");
+                break;
 
-                    toppingPizza.chooseTopping();
+            case 4:
 
-                    toppingPizza.displayOrder();
+                System.out.println("Thank you for visiting Heavenly Pizza!");
+                break;
 
-                    Sauce saucePizza = new Sauce(size);
+            default:
 
-                    saucePizza.chooseSauce();
+                System.out.println("Invalid choice.");
+        }
 
-                    System.out.println("Selected Sauce: " + saucePizza.getSauceType());
-                    break;
-                case 2:
-                    item = new Drink();
-                    System.out.println("You selected Drink");
-                    break;
-                case 3:
-                    item = new GarlicKnots();
-                    System.out.println("You selected Garlic Knots.");
-                    break;
-                case 4:
-                    System.out.println("No thank you");
-                    Cheese order = null;
-                    order.displayOrder();
-                    choice = 0;
-
-                    break;
-            }
-        System.out.println("\n===== YOUR ORDER =====");
+        System.out.println("\n========== YOUR ORDER ==========");
 
         if (orders.isEmpty()) {
-            System.out.println("");
+            System.out.println("No items ordered.");
         } else {
+
+            double total = 0;
+
             for (MenuItem order : orders) {
                 System.out.println(
                         order.getName() +
                                 " - $" +
                                 order.getPrice()
                 );
+
+                total += order.getPrice();
             }
+
+            System.out.println("------------------------------");
+            System.out.println("Total: $" + total);
         }
 
         scanner.close();
-
-        }
-
-    OrderItems order = new OrderItems();
-
     }
+}
